@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vladimir Herrera - Carreleur professionnel à Louannec. Pose de carrelage intérieur, extérieur, rénovation et services à la personne.">
+    <title>Vladimir Herrera - Carreleur Professionnel | Louannec</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+
+        /* ANIMATIONS */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .slide-up {
+            animation: slideInUp 0.8s ease-in-out;
+        }
+
+        /* HEADER & NAV */
+        header {
+            background: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-bottom: 3px solid #d4af6a;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 80px;
+            width: auto;
+            transition: transform 0.3s;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav a {
+            color: #2c2c2c;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #d4af6a;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af6a;
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* WHATSAPP BUTTON */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            animation: slideInUp 0.8s ease-in-out;
+            transition: all 0.3s;
+            z-index: 99;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            padding: 140px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            color: #2c2c2c;
+            margin-bottom: 15px;
+            font-weight: 600;
+            animation: slideInUp 0.8s ease-in-out;
+        }
+
+        .hero .subtitle {
+            font-size: 20px;
+            color: #d4af6a;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            animation: slideInUp 0.8s ease-in-out 0.2s both;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: slideInUp 0.8s ease-in-out 0.4s both;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #2c2c2c;
+            color: white;
+            padding: 16px 45px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid #2c2c2c;
+            font-size: 16px;
+            animation: slideInUp 0.8s ease-in-out 0.6s both;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            background: #d4af6a;
+            color: #2c2c2c;
+            border-color: #d4af6a;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 44px;
+            margin-bottom: 60px;
+            color: #2c2c2c;
+            font-weight: 600;
+        }
+
+        /* SERVICES */
+        .services {
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            padding: 40px 30px;
+            background: #fafafa;
+            border-left: 5px solid #d4af6a;
+            transition: all 0.3s;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            background: white;
+        }
+
+        .service-card h3 {
+            color: #2c2c2c;
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        /* AVANTAGES */
+        .avantages {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+        }
+
+        .avantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .avantage-item {
+            text-align: center;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 8px;
+            border-top: 4px solid #d4af6a;
+            transition: all 0.3s;
+        }
+
+        .avantage-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .avantage-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+
+        .avantage-item h3 {
+            color: #2c2c2c;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .avantage-item p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* GALERIE AVANT/APRES */
+        .gallery {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            aspect-ratio: 1;
+            cursor: pointer;
+            background: #e0e0e0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(44, 44, 44, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* TEMOIGNAGES */
+        .temoignages {
+            background: linear-gradient(135deg, #2c2c2c 0%, #3a3a3a 100%);
+            color: white;
+        }
+
+        .temoignages h2 {
+            color: white;
+        }
+
+        .temoignages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .temoignage-card {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 8px;
+            border-left: 4px solid #d4af6a;
+            transition: all 0.3s;
+        }
+
+        .temoignage-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .temoignage-card p {
+            font-size: 15px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .temoignage-author {
+            font-weight: 600;
+            color: #d4af6a;
+            margin-bottom: 5px;
+        }
+
+        .temoignage-rating {
+            color: #d4af6a;
+            font-size: 16px;
+        }
+
+        /* CALCULATRICE */
+        .calculatrice {
+            background: white;
+        }
+
+        .calc-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f9f9f9;
+            padding: 50px;
+            border-radius: 8px;
+            border-left: 5px solid #d4af6a;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .calc-input-group {
+            margin-bottom: 30px;
+        }
+
+        .calc-input-group label {
+            display: block;
+            color: #2c2c2c;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .calc-input-group input, .calc-input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .calc-input-group input:focus, .calc-input-group select:focus {
+            outline: none;
+            border-color: #d4af6a;
+            box-shadow: 0 0 0 2px rgba(212, 175, 106, 0.1);
+        }
+
+        .calc-btn {
+            width: 100%;
+            background: #2c2c2c;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .calc-btn:hover {
+            background: #d4af6a;
+            color: #2c2c2c;
+        }
+
+        .calc-result {
+            background: white;
+            padding: 25px;
+            border-radius: 4px;
+            text-align: center;
+            margin-top: 30px;
+            display: none;
+            border: 2px solid #d4af6a;
+        }
+
+        .calc-result.active {
+            display: block;
+            animation: slideInUp 0.4s ease-in-out;
+        }
+
+        .calc-result h4 {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .calc-result .price {
+            font-size: 42px;
+            color: #d4af6a;
+            font-weight: 600;
+        }
+
+        /* MAP */
+        .map-section {
+            background: white;
+        }
+
+        .map-container {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+
+        /* CONTACT */
+        .contact-section {
+            background: linear-gradient(135deg, #2c2c2c 0%, #3a3a3a 100%);
+            color: white;
+        }
+
+        .contact-section h2 {
+            color: white;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            text-align: center;
+        }
+
+        .contact-item h3 {
+            color: #d4af6a;
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .contact-item p {
+            font-size: 16px;
+            line-height: 2;
+            color: #e0e0e0;
+        }
+
+        .contact-item a {
+            color: #d4af6a;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1a1a1a;
+            color: #999;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 14px;
+            border-top: 3px solid #d4af6a;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 15px;
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            section h2 {
+                font-size: 32px;
+                margin-bottom: 40px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .logo-img {
+                height: 60px;
+            }
+
+            .calc-container {
+                padding: 30px;
+            }
+
+            .map-container iframe {
+                height: 300px;
+            }
+
+            .whatsapp-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- WHATSAPP BUTTON -->
+    <a href="https://wa.me/33754388668?text=Bonjour%20Vladimir%2C%20je%20souhaiterais%20un%20devis%20pour%20un%20projet%20de%20carrelage" class="whatsapp-btn" target="_blank" title="Contactez-nous sur WhatsApp">💬</a>
+
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img class="logo-img" src="https://i.imgur.com/Py5FSOI.png" alt="Vladimir Herrera Logo">
+            </div>
+            <ul>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#avantages">Avantages</a></li>
+                <li><a href="#galerie">Galerie</a></li>
+                <li><a href="#calculatrice">Devis</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Vladimir Herrera</h1>
+        <div class="subtitle">CARRELAGE • SALLE DE BAIN • MULTISERVICE</div>
+        <p>Carreleur professionnel à Louannec pour tous vos projets de carrelage, intérieur comme extérieur. Qualité garantie, devis gratuit sans engagement.</p>
+        <a href="#contact" class="cta-btn">Demander un devis</a>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2>Nos Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Carrelage Intérieur</h3>
+                    <p>Salle de bain, cuisine, séjour. Pose soignée avec finition impeccable pour tous vos espaces intérieurs.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏡</div>
+                    <h3>Carrelage Extérieur</h3>
+                    <p>Terrasses, allées, patios. Matériaux résistants et pérennes pour vos espaces extérieurs.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔨</div>
+                    <h3>Rénovation Complète</h3>
+                    <p>Dépose, nettoyage et nouvelle pose. Projets neufs ou rénovation totale de vos espaces.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Pointage Salle de Bain</h3>
+                    <p>Joints de haute qualité avec étanchéité optimale. Finition soignée et durable.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Dépannage Urgent</h3>
+                    <p>Interventions rapides pour réparations et petits travaux d'urgence.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌿</div>
+                    <h3>Services à la Personne</h3>
+                    <p>Petits travaux de jardinage et bricolage. Éligible au crédit d'impôt de 50%.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVANTAGES -->
+    <section class="avantages" id="avantages">
+        <div class="container">
+            <h2>Pourquoi Nous Choisir</h2>
+            <div class="avantages-grid">
+                <div class="avantage-item">
+                    <div class="avantage-icon">⭐</div>
+                    <h3>Professionnel Expérimenté</h3>
+                    <p>Des années d'expérience garantissent un travail de qualité supérieure.</p>
+                </div>
+                <div class="avantage-item">
+                    <div class="avantage-icon">💰</div>
+                    <h3>Tarifs Compétitifs</h3>
+                    <p>Les meilleurs prix sans compromis sur la qualité du travail.</p>
+                </div>
+                <div class="avantage-item">
+                    <div class="avantage-icon">⚡</div>
+                    <h3>Intervention Rapide</h3>
+                    <p>Disponibilité optimale pour débuter rapidement vos projets.</p>
+                </div>
+                <div class="avantage-item">
+                    <div class="avantage-icon">🎯</div>
+                    <h3>Devis Gratuit</h3>
+                    <p>Évaluation sans engagement de votre projet.</p>
+                </div>
+                <div class="avantage-item">
+                    <div class="avantage-icon">✅</div>
+                    <h3>Travail Soigné</h3>
+                    <p>Attention aux détails et finitions impeccables garanties.</p>
+                </div>
+                <div class="avantage-item">
+                    <div class="avantage-icon">🤝</div>
+                    <h3>Service Client</h3>
+                    <p>Écoute et suivi personnalisé de votre projet du début à la fin.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section class="gallery" id="galerie">
+        <div class="container">
+            <h2>Nos Réalisations</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect width='400' height='400' fill='%238B7355'/><g fill='%23D2B48C' opacity='0.4'><rect x='20' y='20' width='80' height='80'/><rect x='120' y='20' width='80' height='80'/><rect x='220' y='20' width='80' height='80'/><rect x='320' y='20' width='60' height='80'/><rect x='20' y='120' width='80' height='80'/><rect x='120' y='120' width='80' height='80'/><rect x='220' y='120' width='80' height='80'/><rect x='320' y='120' width='60' height='80'/><rect x='20' y='220' width='80' height='80'/><rect x='120' y='220' width='80' height='80'/><rect x='220' y='220' width='80' height='80'/><rect x='320' y='220' width='60' height='80'/><rect x='20' y='320' width='80' height='60'/><rect x='120' y='320' width='80' height='60'/><rect x='220' y='320' width='80' height='60'/><rect x='320' y='320' width='60' height='60'/></g></svg>" alt="Carrelage Intérieur">
+                    <div class="gallery-overlay">Carrelage Intérieur</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect width='400' height='400' fill='%23E8E8E8'/><g fill='%23CCCCCC' opacity='0.5'><rect x='30' y='30' width='70' height='70'/><rect x='120' y='30' width='70' height='70'/><rect x='210' y='30' width='70' height='70'/><rect x='300' y='30' width='70' height='70'/><rect x='30' y='120' width='70' height='70'/><rect x='120' y='120' width='70' height='70'/><rect x='210' y='120' width='70' height='70'/><rect x='300' y='120' width='70' height='70'/><rect x='30' y='210' width='70' height='70'/><rect x='120' y='210' width='70' height='70'/><rect x='210' y='210' width='70' height='70'/><rect x='300' y='210' width='70' height='70'/><rect x='30' y='300' width='70' height='70'/><rect x='120' y='300' width='70' height='70'/><rect x='210' y='300' width='70' height='70'/><rect x='300' y='300' width='70' height='70'/></g></svg>" alt="Salle de Bain">
+                    <div class="gallery-overlay">Salle de Bain</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect width='400' height='400' fill='%234A4A4A'/><g fill='%23696969' opacity='0.5'><rect x='25' y='25' width='75' height='75'/><rect x='115' y='25' width='75' height='75'/><rect x='205' y='25' width='75' height='75'/><rect x='295' y='25' width='75' height='75'/><rect x='25' y='115' width='75' height='75'/><rect x='115' y='115' width='75' height='75'/><rect x='205' y='115' width='75' height='75'/><rect x='295' y='115' width='75' height='75'/><rect x='25' y='205' width='75' height='75'/><rect x='115' y='205' width='75' height='75'/><rect x='205' y='205' width='75' height='75'/><rect x='295' y='205' width='75' height='75'/><rect x='25' y='295' width='75' height='75'/><rect x='115' y='295' width='75' height='75'/><rect x='205' y='295' width='75' height='75'/><rect x='295' y='295' width='75' height='75'/></g></svg>" alt="Terrasse Extérieure">
+                    <div class="gallery-overlay">Terrasse Extérieure</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEMOIGNAGES -->
+    <section class="temoignages">
+        <div class="container">
+            <h2>Témoignages de Nos Clients</h2>
+            <div class="temoignages-grid">
+                <div class="temoignage-card">
+                    <p>"Travail très soigné et professionnel. Vladimir a respecté les délais et le budget. Je recommande vivement !"</p>
+                    <div class="temoignage-author">Marie Dupont</div>
+                    <div class="temoignage-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+                <div class="temoignage-card">
+                    <p>"Intervention rapide et efficace. Le carrelage est magnifique et parfaitement posé. Excellent service !"</p>
+                    <div class="temoignage-author">Jean Bernard</div>
+                    <div class="temoignage-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+                <div class="temoignage-card">
+                    <p>"Tarifs justes et transparents. Vladimir est à l'écoute et prodigue de bons conseils. À recommander sans hésiter !"</p>
+                    <div class="temoignage-author">Sophie Martin</div>
+                    <div class="temoignage-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULATRICE -->
+    <section class="calculatrice" id="calculatrice">
+        <div class="container">
+            <h2>Estimez Votre Devis</h2>
+            <div class="calc-container">
+                <div class="calc-input-group">
+                    <label>Type de travail</label>
+                    <select id="type" onchange="calculer()">
+                        <option value="0">Choisir...</option>
+                        <option value="35">Carrelage Intérieur (35€/m²)</option>
+                        <option value="40">Carrelage Extérieur (40€/m²)</option>
+                        <option value="45">Rénovation (45€/m²)</option>
+                        <option value="15">Pointage (15€/m²)</option>
+                    </select>
+                </div>
+                <div class="calc-input-group">
+                    <label>Surface en m²</label>
+                    <input type="number" id="surface" placeholder="Ex: 20" oninput="calculer()">
+                </div>
+                <button class="calc-btn" onclick="calculer()">Calculer</button>
+                <div class="calc-result" id="result">
+                    <h4>Estimation de votre devis</h4>
+                    <div class="price" id="price">0€</div>
+                    <p style="margin-top: 15px; font-size: 14px; color: #666;">*Devis indicatif - Contactez-nous pour un devis précis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section" id="map">
+        <div class="container">
+            <h2>Notre Localisation</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2734.8542097563647!2d-3.4566!3d48.8222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sLouannec!5e0!3m2!1sfr!2sfr!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2>Nous Contacter</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📍 Adresse</h3>
+                    <p>21 Route de Perros<br>22700 Louannec<br>Bretagne, France</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📞 Téléphone</h3>
+                    <p><a href="tel:+33754388668">07.54.38.86.68</a></p>
+                    <p style="margin-top: 15px; font-size: 14px;">Disponible du lundi au samedi<br>9h00 - 19h00</p>
+                </div>
+                <div class="contact-item">
+                    <h3>✉️ Email</h3>
+                    <p><a href="mailto:vladimirherrera@workmail.com">vladimirherrera@workmail.com</a></p>
+                    <p style="margin-top: 15px; font-size: 14px;">Réponse sous 24h<br>Devis gratuit</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 Vladimir Herrera - Carreleur Professionnel - Louannec (22700) | Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        function calculer() {
+            const type = parseFloat(document.getElementById('type').value);
+            const surface = parseFloat(document.getElementById('surface').value);
+            const result = document.getElementById('result');
+            const priceDiv = document.getElementById('price');
+
+            if (type > 0 && surface > 0) {
+                const total = type * surface;
+                priceDiv.textContent = Math.round(total) + '€';
+                result.classList.add('active');
+            } else {
+                result.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
+                
